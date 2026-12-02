@@ -1,0 +1,119 @@
+// ==========================================
+// 📦 共通イベントフォーマット
+// ==========================================
+// 📌 A.A.S がクライアントへ配信するイベントの形。Aegis ファミリー各実装
+// (Discord Bot / Python / Java / Windows / Android / C# / bosai) の既存の
+// 情報モデルとフィールド名・規則をそろえ、移行時の変換を最小にする。
+// 時刻の表記は P2P の JST 表記 ("2026/11/19 06:41:00") をそのまま保持し、
+// 取り込み時刻だけ ISO 8601 (UTC) で別に持つ。
+
+// 📡 取り込み経路の識別子。"jma-xml" は気象庁防災情報XML (PULL 型) 経由で、
+// bosai JSON 経由の "jma" とは取得系が違うため別経路として区別する。
+// "kawabou" は国土交通省「川の防災情報」、"wbgt" は環境省熱中症予防
+// 情報サイト経由、"evac-portal" は都道府県防災ポータル (避難情報)
+// 経由、"evac-yahoo" は Yahoo!天気・災害 (避難情報の非公式
+// フォールバック、公式ポータル未対応県のみ。判断記録 12) 経由
+export type SourceId =
+  | "p2p"
+  | "wolfx-ws"
+  | "wolfx-http"
+  | "jma"
+  | "jma-xml"
+  | "kawabou"
+  | "wbgt"
+  | "evac-portal"
+  | "evac-yahoo"
+  | "dmdss"
+  // 🌍 国外地震の直接取り込み (convert/foreign.ts)。usgs = USGS、
+  // emsc = EMSC (SeismicPortal)、bmkg = BMKG (インドネシア)、
+  // cwa = 台湾中央気象署 (キー未設定なら経路自体が無効。判断記録 9)
+  | "usgs"
+  | "emsc"
+  | "bmkg"
+  | "cwa"
+  // 🔌 停電情報 (電力会社の公開ページ。convert/power-outage.ts)
+  | "power-outage"
+  // 📶 通信障害情報 (通信事業者の公開ページ。convert/telecom-outage.ts)
+  | "telecom-outage"
+  // 🌊 潮位観測情報 (気象庁「潮位観測情報」。convert/tide.ts)
+  | "tide"
+  // ⚡ 雷活動度 (気象庁雷ナウキャストのタイル。convert/lightning.ts)
+  | "jma-nowcast";
+
+// 📦 イベント種別 (21種別)
+export type EventKind =
+  | "quake"
+  | "eew"
+  | "tsunami"
+  | "warning"
+  | "typhoon"
+  | "flood"
+  | "sediment"
+  | "tornado"
+  | "record-rain"
+  | "linear-rain"
+  | "volcano"
+  | "river"
+  | "dam"
+  | "heat"
+  | "evacuation"
+  | "quake-advisory"
+  | "weather-info"
+  | "power-outage"
+  | "telecom-outage"
+  | "tide"
+  | "lightning";
+
+// 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
+export const EVENT_KINDS: readonly EventKind[] = [
+  "quake",
+  "eew",
+  "tsunami",
+  "warning",
+  "typhoon",
+  "flood",
+  "sediment",
+  "tornado",
+  "record-rain",
+  "linear-rain",
+  "volcano",
+  "river",
+  "dam",
+  "heat",
+  "evacuation",
+  "quake-advisory",
+  "weather-info",
+  "power-outage",
+  "telecom-outage",
+  "tide",
+  "lightning",
+];
+
+// 📦 全イベント共通の封筒フィールド
+export interface A2sEventBase {
+  kind: EventKind;
+  // 🆔 安定イベント ID (判断記録 32)。初回作成時にストアが1回だけ
+  // 割り当て、統合・キーの付け替え・改訂では決して変えない。key は
+  // 発生時刻などを埋め込むため統合で移行しうる (地震の判断記録 26)
+  // が、購読側の重複排除はこの id で行う。形式は
+  // "<kind>:<作成時刻 base36>-<連番 base36><乱数 hex>"。旧保存データ
+  // (id を持たない) は load 時にキーから決定的に導出した値を割り
+  // 当てるため、再起動をまたいでも同じイベントは同じ id を保つ
+  id: string;
+  // 🌍 同一視キー (イベント単位)。規則は種別ごとのコメントを参照
+  key: string;
+  // 📡 最後にこのイベントを取り込んだ経路
+  source: SourceId;
+  // 📡 取り込みが確認できた全経路 (重複排除の結果として積み上がる)
+  sources: SourceId[];
+  // 🕐 初回取り込み時刻 (ISO 8601)
+  receivedAt: string;
+  // 🕐 最終更新時刻 (ISO 8601)。内容が変わらない再取り込みでは更新しない
+  updatedAt: string;
+}
+
+// 📌 種別ごとのイベント型 (QuakeEvent 等) と語彙 (津波の
+// TSUNAMI_KINDS 等) は本パッケージには置かず、各種別パッケージが
+// A2sEventBase を拡張して定義する (例: aegis-lib-tide の
+// TideEvent)。A2sEvent の判別共用体と各 Draft 型は、種別
+// パッケージが揃うまではハブ側に残る (SPLIT-PLAN 参照)

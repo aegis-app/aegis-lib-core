@@ -1,0 +1,17 @@
+{
+  "name": "aegis-lib-core",
+  "version": "0.1.0",
+  "description": "Aegis ハブ種別ライブラリの共有基盤 (取得・XML・ログ・イベント封筒)",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
