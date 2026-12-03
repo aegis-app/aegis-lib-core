@@ -38,9 +38,34 @@ export type SourceId =
   // 🌊 潮位観測情報 (気象庁「潮位観測情報」。convert/tide.ts)
   | "tide"
   // ⚡ 雷活動度 (気象庁雷ナウキャストのタイル。convert/lightning.ts)
-  | "jma-nowcast";
+  | "jma-nowcast"
+  // 🚒 消防庁「災害情報」(被害報 PDF。aegis-lib-fdma)
+  | "fdma";
 
-// 📦 イベント種別 (21種別)
+// 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
+export const SOURCE_IDS: readonly SourceId[] = [
+  "p2p",
+  "wolfx-ws",
+  "wolfx-http",
+  "jma",
+  "jma-xml",
+  "kawabou",
+  "wbgt",
+  "evac-portal",
+  "evac-yahoo",
+  "dmdss",
+  "usgs",
+  "emsc",
+  "bmkg",
+  "cwa",
+  "power-outage",
+  "telecom-outage",
+  "tide",
+  "jma-nowcast",
+  "fdma",
+];
+
+// 📦 イベント種別 (26種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -62,7 +87,18 @@ export type EventKind =
   | "power-outage"
   | "telecom-outage"
   | "tide"
-  | "lightning";
+  | "lightning"
+  // 🚢 海上警報 (気象庁防災情報XML。aegis-lib-jma-xml)
+  | "marine-warning"
+  // 🚢 海上予報 (気象庁防災情報XML。aegis-lib-jma-xml)
+  | "marine-forecast"
+  // 🌤️ 天気予報 (府県天気予報・概況・週間。aegis-lib-jma-xml)
+  | "forecast"
+  // 🔭 長期見通し (早期注意情報・早期天候情報・季節予報・
+  // 2週間気温予報。aegis-lib-jma-xml)
+  | "outlook"
+  // 🚒 消防庁被害報 (aegis-lib-fdma)
+  | "fdma-report";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -87,6 +123,11 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "telecom-outage",
   "tide",
   "lightning",
+  "marine-warning",
+  "marine-forecast",
+  "forecast",
+  "outlook",
+  "fdma-report",
 ];
 
 // 📦 全イベント共通の封筒フィールド
