@@ -40,7 +40,10 @@ export type SourceId =
   // ⚡ 雷活動度 (気象庁雷ナウキャストのタイル。convert/lightning.ts)
   | "jma-nowcast"
   // 🚒 消防庁「災害情報」(被害報 PDF。aegis-lib-fdma)
-  | "fdma";
+  | "fdma"
+  // 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
+  // (道路通行止め。aegis-lib-road-closure)
+  | "mlit-road";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -63,9 +66,10 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "tide",
   "jma-nowcast",
   "fdma",
+  "mlit-road",
 ];
 
-// 📦 イベント種別 (26種別)
+// 📦 イベント種別 (27種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -98,7 +102,10 @@ export type EventKind =
   // 2週間気温予報。aegis-lib-jma-xml)
   | "outlook"
   // 🚒 消防庁被害報 (aegis-lib-fdma)
-  | "fdma-report";
+  | "fdma-report"
+  // 🛣️ 道路通行止め (国土交通省「道路情報提供システム」+
+  // NEXCO東日本発表 RSS。aegis-lib-road-closure)
+  | "road-closure";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -128,6 +135,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "forecast",
   "outlook",
   "fdma-report",
+  "road-closure",
 ];
 
 // 📦 全イベント共通の封筒フィールド

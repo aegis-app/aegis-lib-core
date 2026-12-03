@@ -1,6 +1,6 @@
 {
   "name": "aegis-lib-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Aegis ハブ種別ライブラリの共有基盤 (取得・XML・ログ・イベント封筒)",
   "type": "module",
   "main": "dist/src/index.js",
