@@ -69,7 +69,7 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "mlit-road",
 ];
 
-// 📦 イベント種別 (27種別)
+// 📦 イベント種別 (28種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -105,7 +105,10 @@ export type EventKind =
   | "fdma-report"
   // 🛣️ 道路通行止め (国土交通省「道路情報提供システム」+
   // NEXCO東日本発表 RSS。aegis-lib-road-closure)
-  | "road-closure";
+  | "road-closure"
+  // 📳 地震感知情報 (P2P地震情報 9611 のユーザ報告集計。
+  // aegis-lib-p2p。ハブ判断記録 58)
+  | "userquake";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -136,6 +139,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "outlook",
   "fdma-report",
   "road-closure",
+  "userquake",
 ];
 
 // 📦 全イベント共通の封筒フィールド

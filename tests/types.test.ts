@@ -9,8 +9,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EVENT_KINDS, SOURCE_IDS } from "../src/types.js";
 
-test("EVENT_KINDS: 27種別すべてを一意に収録する", () => {
-  assert.equal(EVENT_KINDS.length, 27);
+test("EVENT_KINDS: 28種別すべてを一意に収録する", () => {
+  assert.equal(EVENT_KINDS.length, 28);
   assert.equal(new Set(EVENT_KINDS).size, EVENT_KINDS.length);
 });
 
@@ -22,6 +22,10 @@ test("EVENT_KINDS: v0.2.0 の新規5種別を含む", () => {
 
 test("EVENT_KINDS: v0.3.0 の新規種別 road-closure を含む", () => {
   assert.ok(EVENT_KINDS.includes("road-closure"));
+});
+
+test("EVENT_KINDS: v0.4.0 の新規種別 userquake を含む", () => {
+  assert.ok(EVENT_KINDS.includes("userquake"));
 });
 
 test("SOURCE_IDS: 20経路すべてを一意に収録する", () => {
