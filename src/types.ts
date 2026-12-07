@@ -39,6 +39,9 @@ export type SourceId =
   | "tide"
   // ⚡ 雷活動度 (気象庁雷ナウキャストのタイル。convert/lightning.ts)
   | "jma-nowcast"
+  // 🌧️ 危険度分布 (気象庁キキクルのタイル。ハブ判断記録 62。
+  // 取り込みは当面ハブ内蔵で、雷と同じ jmatile 基盤の risk 系)
+  | "jma-risk"
   // 🚒 消防庁「災害情報」(被害報 PDF。aegis-lib-fdma)
   | "fdma"
   // 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
@@ -65,11 +68,12 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "telecom-outage",
   "tide",
   "jma-nowcast",
+  "jma-risk",
   "fdma",
   "mlit-road",
 ];
 
-// 📦 イベント種別 (28種別)
+// 📦 イベント種別 (29種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -108,7 +112,10 @@ export type EventKind =
   | "road-closure"
   // 📳 地震感知情報 (P2P地震情報 9611 のユーザ報告集計。
   // aegis-lib-p2p。ハブ判断記録 58)
-  | "userquake";
+  | "userquake"
+  // 🌧️ 危険度分布 (気象庁キキクル: 土砂災害・浸水害・洪水害の
+  // 1kmメッシュ危険度を都道府県へ集約。ハブ判断記録 62)
+  | "hazard-risk";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -140,6 +147,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "fdma-report",
   "road-closure",
   "userquake",
+  "hazard-risk",
 ];
 
 // 📦 全イベント共通の封筒フィールド
