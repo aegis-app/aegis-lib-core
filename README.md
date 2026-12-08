@@ -16,7 +16,7 @@ Aegis ハブ (aegis-alert-system) の種別ライブラリ群が共有する小�
 | `types` | イベント封筒 (A2sEventBase)、種別 (EventKind) と経路 (SourceId) の語彙 |
 
 種別固有の変換・取得・イベント型は入れない。切り分けの全体計画は
-`../SPLIT-PLAN.md` を参照。
+`https://github.com/aegis-app/aegis-lib-core/blob/main/SPLIT-PLAN.md` を参照。
 
 ## 使い方
 
