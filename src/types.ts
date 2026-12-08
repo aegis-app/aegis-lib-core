@@ -46,7 +46,10 @@ export type SourceId =
   | "fdma"
   // 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
   // (道路通行止め。aegis-lib-road-closure)
-  | "mlit-road";
+  | "mlit-road"
+  // 国土交通省 xROAD の交通量データ (交通量異常検知。
+  // aegis-lib-xroad)
+  | "xroad";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -71,9 +74,10 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "jma-risk",
   "fdma",
   "mlit-road",
+  "xroad",
 ];
 
-// 📦 イベント種別 (29種別)
+// 📦 イベント種別 (30種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -115,7 +119,11 @@ export type EventKind =
   | "userquake"
   // 🌧️ 危険度分布 (気象庁キキクル: 土砂災害・浸水害・洪水害の
   // 1kmメッシュ危険度を都道府県へ集約。ハブ判断記録 62)
-  | "hazard-risk";
+  | "hazard-risk"
+  // 交通量異常 (国土交通省 xROAD の交通量データを直近28日
+  // 中央値と比較して検知する異常。要因の帰属を必須とする。
+  // aegis-lib-xroad)
+  | "traffic-anomaly";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -148,6 +156,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "road-closure",
   "userquake",
   "hazard-risk",
+  "traffic-anomaly",
 ];
 
 // 📦 全イベント共通の封筒フィールド
