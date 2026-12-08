@@ -1,6 +1,6 @@
 {
   "name": "aegis-lib-core",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "MIT",
   "description": "Aegis ハブ種別ライブラリの共有基盤 (取得・XML・ログ・イベント封筒)",
   "type": "module",

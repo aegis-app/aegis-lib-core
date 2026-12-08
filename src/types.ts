@@ -57,7 +57,14 @@ export type SourceId =
   // 🌊 PTWC (太平洋津波警報センター、NOAA/NWS) の CAP 津波
   // 情報 (tsunami 種別へ取り込む国外経路。ハブ内蔵変換、
   // ハブ判断記録 65)
-  | "ptwc";
+  | "ptwc"
+  // 🌍 GDACS (Global Disaster Alert and Coordination System、
+  // 欧州委員会 JRC / 国連 OCHA) の全球災害アラート
+  // (global-alert 種別を取り込む経路)
+  | "gdacs"
+  // 🌏 香港天文台 (Hong Kong Observatory) オープンデータ
+  // (国外地震・香港向け警報の補強経路。convert/foreign.ts 系)
+  | "hko";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -85,9 +92,11 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "xroad",
   "soramame",
   "ptwc",
+  "gdacs",
+  "hko",
 ];
 
-// 📦 イベント種別 (31種別)
+// 📦 イベント種別 (32種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -138,7 +147,12 @@ export type EventKind =
   // 実施した注意喚起と、暫定指針の判断値 (5–7時平均 85 /
   // 5–12時平均 80 µg/m³) の実測超過を都道府県単位で表す。
   // ハブ内蔵変換、ハブ判断記録 64)
-  | "air-quality";
+  | "air-quality"
+  // 🌍 全球災害アラート (GDACS が出す熱帯低気圧・洪水・
+  // 火山・干ばつ・山火事の速報を Green / Orange / Red の
+  // 3段階アラートレベルで表す。地震は quake 種別が担うため
+  // 本種別の対象外。主に A.G.A.S 向け)
+  | "global-alert";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -173,6 +187,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "hazard-risk",
   "traffic-anomaly",
   "air-quality",
+  "global-alert",
 ];
 
 // 📦 全イベント共通の封筒フィールド
