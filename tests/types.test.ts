@@ -7,14 +7,15 @@
 // v0.3.0: 道路通行止め、経路 mlit-road。v0.4.0: 地震感知情報。
 // v0.5.0: 危険度分布、経路 jma-risk。v0.6.0: 交通量異常、
 // 経路 xroad。v0.7.0: 大気環境、経路 soramame。v0.8.0: 経路
-// ptwc。v0.9.0: 全球災害アラート、経路 gdacs・hko) の収録を
+// ptwc。v0.9.0: 全球災害アラート、経路 gdacs・hko。
+// v0.10.0: 潮位情報・波浪観測、経路 nowphas) の収録を
 // 明示的に確認する
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EVENT_KINDS, SOURCE_IDS } from "../src/types.js";
 
-test("EVENT_KINDS: 32種別すべてを一意に収録する", () => {
-  assert.equal(EVENT_KINDS.length, 32);
+test("EVENT_KINDS: 34種別すべてを一意に収録する", () => {
+  assert.equal(EVENT_KINDS.length, 34);
   assert.equal(new Set(EVENT_KINDS).size, EVENT_KINDS.length);
 });
 
@@ -48,8 +49,16 @@ test("EVENT_KINDS: v0.9.0 の新規種別 global-alert を含む", () => {
   assert.ok(EVENT_KINDS.includes("global-alert"));
 });
 
-test("SOURCE_IDS: 26経路すべてを一意に収録する", () => {
-  assert.equal(SOURCE_IDS.length, 26);
+test("EVENT_KINDS: v0.10.0 の新規種別 tide-info を含む", () => {
+  assert.ok(EVENT_KINDS.includes("tide-info"));
+});
+
+test("EVENT_KINDS: v0.10.0 の新規種別 wave を含む", () => {
+  assert.ok(EVENT_KINDS.includes("wave"));
+});
+
+test("SOURCE_IDS: 27経路すべてを一意に収録する", () => {
+  assert.equal(SOURCE_IDS.length, 27);
   assert.equal(new Set(SOURCE_IDS).size, SOURCE_IDS.length);
 });
 
@@ -83,4 +92,8 @@ test("SOURCE_IDS: v0.9.0 の新規経路 gdacs を含む", () => {
 
 test("SOURCE_IDS: v0.9.0 の新規経路 hko を含む", () => {
   assert.ok(SOURCE_IDS.includes("hko"));
+});
+
+test("SOURCE_IDS: v0.10.0 の新規経路 nowphas を含む", () => {
+  assert.ok(SOURCE_IDS.includes("nowphas"));
 });

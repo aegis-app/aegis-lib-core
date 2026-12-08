@@ -1,5 +1,9 @@
 # 変更履歴
 
+## 0.10.0 (2026-12-09)
+
+- add tide-info and wave kinds and nowphas source to vocabulary (tide-info: JMA VMCJ explanatory telegrams on abnormal tides and seiches, riding the existing jma-xml route; wave: NOWPHAS real-time significant wave height / period / direction observations)
+
 ## 0.9.0 (2026-12-09)
 
 - add global-alert kind and gdacs/hko sources to vocabulary (GDACS global disaster alerts: tropical cyclones, floods, volcanoes, droughts, wildfires; earthquakes stay with the quake kind. hko = Hong Kong Observatory open data)
