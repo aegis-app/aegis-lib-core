@@ -1,5 +1,13 @@
 # 変更履歴
 
+## 0.7.0 (2026-12-08)
+
+- add air-quality kind and soramame source to vocabulary
+
+## 0.6.0 (2026-12-08)
+
+- add traffic-anomaly kind and xroad source to vocabulary
+
 ## 0.5.0 (2026-12-07)
 
 - add hazard-risk kind and jma-risk source to vocabulary

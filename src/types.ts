@@ -49,7 +49,11 @@ export type SourceId =
   | "mlit-road"
   // 国土交通省 xROAD の交通量データ (交通量異常検知。
   // aegis-lib-xroad)
-  | "xroad";
+  | "xroad"
+  // 🌫️ 環境省大気汚染物質広域監視システム「そらまめ君」
+  // (PM2.5 の測定値と注意喚起の実施状況。ハブ内蔵変換、
+  // ハブ判断記録 64)
+  | "soramame";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -75,9 +79,10 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "fdma",
   "mlit-road",
   "xroad",
+  "soramame",
 ];
 
-// 📦 イベント種別 (30種別)
+// 📦 イベント種別 (31種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -123,7 +128,12 @@ export type EventKind =
   // 交通量異常 (国土交通省 xROAD の交通量データを直近28日
   // 中央値と比較して検知する異常。要因の帰属を必須とする。
   // aegis-lib-xroad)
-  | "traffic-anomaly";
+  | "traffic-anomaly"
+  // 🌫️ 大気環境 (環境省「そらまめ君」の PM2.5: 都道府県が
+  // 実施した注意喚起と、暫定指針の判断値 (5–7時平均 85 /
+  // 5–12時平均 80 µg/m³) の実測超過を都道府県単位で表す。
+  // ハブ内蔵変換、ハブ判断記録 64)
+  | "air-quality";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -157,6 +167,7 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "userquake",
   "hazard-risk",
   "traffic-anomaly",
+  "air-quality",
 ];
 
 // 📦 全イベント共通の封筒フィールド
