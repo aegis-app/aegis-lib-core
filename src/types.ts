@@ -64,7 +64,10 @@ export type SourceId =
   | "gdacs"
   // 🌏 香港天文台 (Hong Kong Observatory) オープンデータ
   // (国外地震・香港向け警報の補強経路。convert/foreign.ts 系)
-  | "hko";
+  | "hko"
+  // 🌊 NOWPHAS (全国港湾海洋波浪情報網、国土交通省港湾局)
+  // の波浪観測実況 (wave 種別を取り込む経路)
+  | "nowphas";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -94,9 +97,10 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "ptwc",
   "gdacs",
   "hko",
+  "nowphas",
 ];
 
-// 📦 イベント種別 (32種別)
+// 📦 イベント種別 (34種別)
 export type EventKind =
   | "quake"
   | "eew"
@@ -152,7 +156,14 @@ export type EventKind =
   // 火山・干ばつ・山火事の速報を Green / Orange / Red の
   // 3段階アラートレベルで表す。地震は quake 種別が担うため
   // 本種別の対象外。主に A.G.A.S 向け)
-  | "global-alert";
+  | "global-alert"
+  // 🌊 潮位情報 (気象庁 VMCJ 電文: 異常潮位・副振動などの
+  // 解説情報。観測値の tide とは別レイヤーで、quake に
+  // 対する quake-advisory と同型。aegis-lib-jma-xml)
+  | "tide-info"
+  // 🌊 波浪観測 (NOWPHAS の有義波高・有義波周期・波向の
+  // 実況値。tide と並ぶ参照型の観測データ)
+  | "wave";
 
 // 📦 全種別の配列 (kind 検証・件数集計などで単一の定義を共有する)
 export const EVENT_KINDS: readonly EventKind[] = [
@@ -188,6 +199,8 @@ export const EVENT_KINDS: readonly EventKind[] = [
   "traffic-anomaly",
   "air-quality",
   "global-alert",
+  "tide-info",
+  "wave",
 ];
 
 // 📦 全イベント共通の封筒フィールド
