@@ -1,5 +1,9 @@
 # 変更履歴
 
+## 0.9.0 (2026-12-09)
+
+- add global-alert kind and gdacs/hko sources to vocabulary (GDACS global disaster alerts: tropical cyclones, floods, volcanoes, droughts, wildfires; earthquakes stay with the quake kind. hko = Hong Kong Observatory open data)
+
 ## 0.8.0 (2026-12-08)
 
 - add ptwc source to vocabulary (PTWC tsunami CAP feed; kind stays tsunami)
