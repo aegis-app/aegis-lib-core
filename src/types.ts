@@ -53,7 +53,11 @@ export type SourceId =
   // 🌫️ 環境省大気汚染物質広域監視システム「そらまめ君」
   // (PM2.5 の測定値と注意喚起の実施状況。ハブ内蔵変換、
   // ハブ判断記録 64)
-  | "soramame";
+  | "soramame"
+  // 🌊 PTWC (太平洋津波警報センター、NOAA/NWS) の CAP 津波
+  // 情報 (tsunami 種別へ取り込む国外経路。ハブ内蔵変換、
+  // ハブ判断記録 65)
+  | "ptwc";
 
 // 📦 全経路の配列 (EVENT_KINDS と対。検証・集計で単一の定義を共有する)
 export const SOURCE_IDS: readonly SourceId[] = [
@@ -80,6 +84,7 @@ export const SOURCE_IDS: readonly SourceId[] = [
   "mlit-road",
   "xroad",
   "soramame",
+  "ptwc",
 ];
 
 // 📦 イベント種別 (31種別)
