@@ -1,5 +1,9 @@
 # 変更履歴
 
+## 0.8.0 (2026-12-08)
+
+- add ptwc source to vocabulary (PTWC tsunami CAP feed; kind stays tsunami)
+
 ## 0.7.0 (2026-12-08)
 
 - add air-quality kind and soramame source to vocabulary

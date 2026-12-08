@@ -43,8 +43,8 @@ test("EVENT_KINDS: v0.7.0 の新規種別 air-quality を含む", () => {
   assert.ok(EVENT_KINDS.includes("air-quality"));
 });
 
-test("SOURCE_IDS: 23経路すべてを一意に収録する", () => {
-  assert.equal(SOURCE_IDS.length, 23);
+test("SOURCE_IDS: 24経路すべてを一意に収録する", () => {
+  assert.equal(SOURCE_IDS.length, 24);
   assert.equal(new Set(SOURCE_IDS).size, SOURCE_IDS.length);
 });
 
@@ -66,4 +66,8 @@ test("SOURCE_IDS: v0.6.0 の新規経路 xroad を含む", () => {
 
 test("SOURCE_IDS: v0.7.0 の新規経路 soramame を含む", () => {
   assert.ok(SOURCE_IDS.includes("soramame"));
+});
+
+test("SOURCE_IDS: v0.8.0 の新規経路 ptwc を含む", () => {
+  assert.ok(SOURCE_IDS.includes("ptwc"));
 });
