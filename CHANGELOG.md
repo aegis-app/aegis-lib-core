@@ -1,0 +1,25 @@
+# 変更履歴
+
+## 0.5.0 (2026-12-07)
+
+- add hazard-risk kind and jma-risk source to vocabulary
+
+## 0.4.0 (2026-12-07)
+
+- add userquake kind to vocabulary
+
+## 0.3.0 (2026-12-03)
+
+- add road-closure kind and mlit-road source to vocabulary
+
+## 0.2.0 (2026-12-03)
+
+- add 5 kinds (marine-warning/marine-forecast/forecast/outlook/fdma-report) and fdma source to vocabulary
+
+## 0.1.1 (2026-12-03)
+
+- prepare スクリプトを追加し npm git 依存で消費可能に
+
+## 0.1.0 (2026-12-02)
+
+- 初期分離 (ハブ aegis-alert-system main 7b0abc3 から抽出)
