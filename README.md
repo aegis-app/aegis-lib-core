@@ -27,5 +27,5 @@ import { fetchJson, logWarn, type A2sEventBase } from "aegis-lib-core";
 ## テスト
 
 ```sh
-npm test   # tsc ビルド + node --test (29件)
+npm test   # tsc ビルド + node --test (31件)
 ```
